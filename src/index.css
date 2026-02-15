@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 6%;
+    --foreground: 40 20% 90%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 40 20% 90%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 40 20% 90%;
+
+    --primary: 35 90% 55%;
+    --primary-foreground: 220 20% 6%;
+
+    --secondary: 220 15% 16%;
+    --secondary-foreground: 40 20% 85%;
+
+    --muted: 220 15% 14%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 10 70% 60%;
+    --accent-foreground: 40 20% 95%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 40 20% 95%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 35 90% 55%;
+
+    --radius: 0.75rem;
+
+    /* Cinematic tokens */
+    --cinema-glow: 35 90% 55%;
+    --cinema-warm: 25 80% 50%;
+    --cinema-cool: 220 40% 30%;
+    --cinema-romantic: 340 60% 55%;
+    --cinema-sad: 210 30% 35%;
+    --cinema-hope: 30 80% 60%;
+    --cinema-anger: 0 70% 40%;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    --sidebar-background: 220 18% 8%;
+    --sidebar-foreground: 40 20% 85%;
+    --sidebar-primary: 35 90% 55%;
+    --sidebar-primary-foreground: 220 20% 6%;
+    --sidebar-accent: 220 15% 14%;
+    --sidebar-accent-foreground: 40 20% 85%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 35 90% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .cinema-stage {
+    @apply w-screen h-screen overflow-hidden relative;
+    background: hsl(var(--background));
+  }
+
+  .cinema-subtitle {
+    font-family: var(--font-display);
+    text-shadow: 0 2px 20px hsla(var(--background), 0.8),
+                 0 0 40px hsla(var(--cinema-glow), 0.3);
+  }
+
+  .cinema-vignette {
+    background: radial-gradient(
+      ellipse at center,
+      transparent 50%,
+      hsla(var(--background), 0.6) 80%,
+      hsla(var(--background), 0.95) 100%
+    );
+  }
+
+  .glow-text {
+    text-shadow: 0 0 30px hsla(var(--cinema-glow), 0.4),
+                 0 0 60px hsla(var(--cinema-glow), 0.2);
+  }
+
+  .form-panel {
+    @apply bg-card border border-border rounded-lg p-6;
+    backdrop-filter: blur(10px);
+  }
+
+  .cinema-btn {
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-300;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--cinema-warm)));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 4px 20px hsla(var(--primary), 0.3);
+  }
+
+  .cinema-btn:hover {
+    box-shadow: 0 6px 30px hsla(var(--primary), 0.5);
+    transform: translateY(-1px);
+  }
+
+  .cinema-input {
+    @apply w-full px-4 py-3 rounded-lg border border-border bg-secondary text-foreground;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring transition-all duration-200;
+  }
+
+  .cinema-select {
+    @apply w-full px-4 py-3 rounded-lg border border-border bg-secondary text-foreground;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring transition-all duration-200;
+    appearance: none;
+  }
+}
+
+@layer utilities {
+  .animate-cinema-fade {
+    animation: cinemaFade 1s ease-out forwards;
+  }
+
+  @keyframes cinemaFade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+}
